@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ITServicePro - IT Services Management Portal">
+  <title>ITServicePro | IT Services Portal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">IT</div>
+        <div>
+          <strong>ITServicePro</strong>
+          <small>Service management</small>
+        </div>
+      </div>
+
+      <div class="nav-label">WORKSPACE</div>
+
+      <nav class="nav-menu">
+        <a href="#dashboard" class="nav-link active"><span>▦</span> Dashboard</a>
+        <a href="#services" class="nav-link"><span>▤</span> Service Catalog</a>
+        <a href="#tickets" class="nav-link"><span>▣</span> Tickets</a>
+        <a href="#requests" class="nav-link"><span>⇧</span> Service Requests</a>
+        <a href="#assets" class="nav-link"><span>▧</span> Assets</a>
+        <a href="#clients" class="nav-link"><span>♙</span> Clients</a>
+        <a href="#knowledge" class="nav-link"><span>▥</span> Knowledge Base</a>
+        <a href="#reports" class="nav-link"><span>▨</span> Reports & Analytics</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <strong>Need assistance?</strong>
+          <p>Visit the knowledge base for quick solutions.</p>
+          <a href="#knowledge">Explore articles →</a>
+        </div>
+
+        <div class="profile-mini">
+          <div class="avatar">AD</div>
+          <div>
+            <strong>Admin User</strong>
+            <small>Administrator</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-only" id="menuBtn" aria-label="Open menu">☰</button>
+          <div>
+            <span class="eyebrow">IT OPERATIONS</span>
+            <h1 id="pageHeading">Dashboard</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="date-label" id="currentDate"></span>
+          <button class="icon-button" id="themeBtn" title="Toggle dark mode">◐</button>
+          <button class="icon-button notification-button" id="notificationBtn" title="Notifications">♧<i id="notificationDot"></i></button>
+
+          <div class="top-user">
+            <div class="avatar">AD</div>
+            <div>
+              <strong>Admin User</strong>
+              <small>Administrator</small>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-area">
+
+        <!-- DASHBOARD -->
+        <section class="page-section" id="dashboard">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow">OVERVIEW</p>
+              <h2>Good day, Admin 👋</h2>
+              <p class="muted">Here’s what’s happening across your IT services today.</p>
+            </div>
+            <button class="primary-button" onclick="openTicketPrompt()">＋ Create ticket</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon blue">▣</div>
+              <div>
+                <p>Total Tickets</p>
+                <h3 id="totalTickets">0</h3>
+                <small>All recorded tickets</small>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon orange">◷</div>
+              <div>
+                <p>Open Tickets</p>
+                <h3 id="openTickets">0</h3>
+                <small>Need attention</small>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon green">✓</div>
+              <div>
+                <p>Resolved Tickets</p>
+                <h3 id="resolvedTickets">0</h3>
+                <small>Completed tickets</small>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon purple">♙</div>
+              <div>
+                <p>Total Clients</p>
+                <h3 id="totalClients">0</h3>
+                <small>Registered clients</small>
+              </div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Recent Tickets</h3>
+                  <p class="muted">Latest service activity</p>
+                </div>
+                <a href="#tickets" class="text-link">View all</a>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Ticket</th>
+                      <th>Client</th>
+                      <th>Priority</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentActivity"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel sla-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>SLA Overview</h3>
+                  <p class="muted">Service-level snapshot</p>
+                </div>
+                <span class="pill success">Monitoring</span>
+              </div>
+
+              <div class="sla-number" id="slaPercent">92%</div>
+              <p class="muted">Estimated SLA compliance</p>
+
+              <div class="progress-track">
+                <div class="progress-fill" id="slaProgress" style="width:92%"></div>
+              </div>
+
+              <div class="sla-foot">
+                <span>Within target</span>
+                <strong id="slaWithin">23 tickets</strong>
+              </div>
+
+              <div class="sla-foot">
+                <span>Needs review</span>
+                <strong id="slaReview">2 tickets</strong>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SERVICE CATALOG -->
+        <section class="page-section" id="services">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">WHAT WE OFFER</p>
+              <h2>Service Catalog</h2>
+              <p class="muted">Browse available IT services, pricing and response commitments.</p>
+            </div>
+          </div>
+
+          <div class="service-grid" id="serviceList"></div>
+        </section>
+
+        <!-- TICKET MANAGEMENT -->
+        <section class="page-section" id="tickets">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SUPPORT CENTER</p>
+              <h2>Ticket Management</h2>
+              <p class="muted">Create, assign, update and track support tickets.</p>
+            </div>
+
+            <button class="primary-button" id="addTicketBtn">＋ New ticket</button>
+          </div>
+
+          <div class="toolbar">
+            <input type="search" id="ticketSearch" placeholder="Search tickets, clients or technicians...">
+
+            <select id="ticketStatusFilter">
+              <option value="">All statuses</option>
+              <option>Open</option>
+              <option>In Progress</option>
+              <option>On Hold</option>
+              <option>Resolved</option>
+              <option>Closed</option>
+            </select>
+
+            <select id="ticketPriorityFilter">
+              <option value="">All priorities</option>
+              <option>Critical</option>
+              <option>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+              <option>Informational</option>
+            </select>
+          </div>
+
+          <div class="panel table-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ticket ID</th>
+                    <th>Title</th>
+                    <th>Client</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Assigned To</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ticketTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SERVICE REQUESTS -->
+        <section class="page-section" id="requests">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">REQUEST CENTER</p>
+              <h2>Service Requests</h2>
+              <p class="muted">Manage access, equipment and other service requests.</p>
+            </div>
+            <button class="primary-button" id="addRequestBtn">＋ New request</button>
+          </div>
+
+          <div class="panel table-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Request ID</th>
+                    <th>Request</th>
+                    <th>Client</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="requestTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ASSET MANAGEMENT -->
+        <section class="page-section" id="assets">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">IT INVENTORY</p>
+              <h2>Asset Management</h2>
+              <p class="muted">Keep track of devices and assigned equipment.</p>
+            </div>
+            <button class="primary-button" id="addAssetBtn">＋ Add asset</button>
+          </div>
+
+          <div class="panel table-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Asset ID</th>
+                    <th>Asset Name</th>
+                    <th>Category</th>
+                    <th>Assigned To</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="assetTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLIENT MANAGEMENT -->
+        <section class="page-section" id="clients">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">CUSTOMER DIRECTORY</p>
+              <h2>Client Management</h2>
+              <p class="muted">Maintain client contact and organization details.</p>
+            </div>
+            <button class="primary-button" id="addClientBtn">＋ Add client</button>
+          </div>
+
+          <div class="panel table-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Client ID</th>
+                    <th>Company</th>
+                    <th>Contact Person</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="clientTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- KNOWLEDGE BASE -->
+        <section class="page-section" id="knowledge">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SELF-SERVICE SUPPORT</p>
+              <h2>Knowledge Base</h2>
+              <p class="muted">Helpful articles and frequently asked questions.</p>
+            </div>
+            <button class="primary-button" id="addArticleBtn">＋ Add article</button>
+          </div>
+
+          <div class="toolbar">
+            <input type="search" id="articleSearch" placeholder="Search knowledge articles...">
+          </div>
+
+          <div class="article-grid" id="articleList"></div>
+        </section>
+
+        <!-- REPORTS -->
+        <section class="page-section" id="reports">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SERVICE INSIGHTS</p>
+              <h2>Reports & Analytics</h2>
+              <p class="muted">Understand ticket volume and service performance.</p>
+            </div>
+            <button class="secondary-button" id="exportReportBtn">↓ Export tickets CSV</button>
+          </div>
+
+          <div class="stats-grid compact-stats">
+            <article class="stat-card">
+              <div class="stat-icon blue">▣</div>
+              <div>
+                <p>Ticket Resolution Rate</p>
+                <h3 id="resolutionRate">0%</h3>
+                <small>Resolved or closed</small>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon green">★</div>
+              <div>
+                <p>Client Satisfaction</p>
+                <h3>4.8/5</h3>
+                <small>Sample satisfaction score</small>
+              </div>
+            </article>
+          </div>
+
+          <div class="panel chart-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Tickets by Status</h3>
+                <p class="muted">Current ticket distribution</p>
+              </div>
+            </div>
+
+            <div class="chart-holder">
+              <canvas id="ticketChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="footer">
+        © 2026 ITServicePro · IT Services Management Portal
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
